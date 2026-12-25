@@ -6,6 +6,7 @@
 #include <glob.h>
 #include <unistd.h>
 #include <limits.h>
+#include <ctype.h>
 
 #include <sys/types.h>
 #include <sys/stat.h>
