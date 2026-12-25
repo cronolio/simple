@@ -6,6 +6,7 @@
 #include <glob.h>
 #include <unistd.h>
 #include <limits.h>
+#include <ctype.h>
 
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -698,10 +699,38 @@ int get_dep(){
     }
   }
 
-  printf("bdep_line is %s\n", bdep_line);
-
   regfree(&regex4);
   fclose(bf);
+
+  if (debug == 1) {
+    if (strlen(bdep_line) == 0) {
+      printf("BDEPEND is not definded\n");
+      exit(1);
+    }
+  }
+
+  // trim newlines and extra withespaces
+  int s = 0; // 1-space, 2-symbol
+  int w = 0; // 
+  for (int r = 0; bdep_line[r] != '\0'; r++) {
+    //printf("s %i, w %i, r %i\n", s, w, r);
+    //printf("b %s\n", bdep_line);
+    if (isspace((unsigned char)bdep_line[r])) {
+      if (s == 2) {
+        bdep_line[w] = ' ';
+        w++;
+      }
+      s = 1;
+    } else {
+      bdep_line[w] = bdep_line[r];
+      w++;
+      s = 2;
+    }
+  }
+  bdep_line[w] = '\0';
+  
+  printf("bdep_line is:\"%s\"\n", bdep_line);
+  
   printf("igogo\n");
   return 0;
 }
