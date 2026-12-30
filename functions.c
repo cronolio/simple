@@ -728,8 +728,10 @@ int get_dep(){
     }
   }
   bdep_line[w] = '\0';
-  
-  printf("bdep_line is:\"%s\"\n", bdep_line);
+
+  if (debug == 1) {
+    printf("bdep_line is:\"%s\"\n", bdep_line);
+  }
   
   printf("igogo\n");
   return 0;
